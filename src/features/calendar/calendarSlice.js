@@ -29,6 +29,9 @@ const calendarSlice = createSlice({
     addEvent: (state, action) => {
       const { date, eventName } = action.payload;
       if (state.days[date]) {
+        if (!state.days[date].events) {
+          state.days[date].events = [];
+        }
         state.days[date].events.push(eventName);
       }
     }
