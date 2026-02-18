@@ -42,21 +42,26 @@ const Calendar = () => {
     return new Date(keys[0]).toLocaleString('he-IL', { month: 'long', year: 'numeric' });
   };
 
-  if (loading) return <div>טוען...</div>;
+  if (loading) return <div style={{ textAlign: 'center', marginTop: '50px' }}>טוען...</div>;
 
   return (
-    <div style={{ direction: 'rtl', padding: '20px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-around', marginBottom: '20px' }}>
-        <button onClick={() => setCurrentDate(new Date(currentDate.setMonth(currentDate.getMonth() - 1)))}>חודש הקודם</button>
-        <h2>{getHeaderTitle()}</h2>
-        <button onClick={() => setCurrentDate(new Date(currentDate.setMonth(currentDate.getMonth() + 1)))}>חודש הבא</button>
+    <div style={{ direction: 'rtl', padding: '10px', maxWidth: '1000px', margin: '0 auto', fontFamily: 'Arial' }}>
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '20px', marginBottom: '15px' }}>
+        <button onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1))}>חודש הקודם</button>
+        <h2 style={{ margin: 0, fontSize: '20px', minWidth: '150px', textAlign: 'center' }}>{getHeaderTitle()}</h2>
+        <button onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1))}>חודש הבא</button>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '10px' }}>
+
+      <div style={{ 
+        display: 'grid', 
+        gridTemplateColumns: 'repeat(7, 1fr)', 
+        gap: '5px' 
+      }}>
         {['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'].map(d => (
-          <div key={d} style={{ fontWeight: 'bold', textAlign: 'center', borderBottom: '1px solid black' }}>{d}</div>
+          <div key={d} style={{ fontWeight: 'bold', textAlign: 'center', borderBottom: '2px solid #333', fontSize: '14px', paddingBottom: '5px' }}>{d}</div>
         ))}
         {calendarGrid.map(item => item.isBlank ? 
-          <div key={item.id} style={{ background: '#eee', minHeight: '80px' }} /> : 
+          <div key={item.id} style={{ background: '#f9f9f9', border: '1px solid #eee', minHeight: '70px' }} /> : 
           <Day key={item.key} dateKey={item.key} data={item.value} />
         )}
       </div>

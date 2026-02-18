@@ -19,7 +19,7 @@ const Day = ({ dateKey, data }) => {
   };
 
   return (
-    <div style={{ border: '1px solid #ddd', padding: '10px', minHeight: '100px', textAlign: 'center' }}>
+    <div style={{ border: '1px solid #ddd', padding: '10px', minHeight: '70px', textAlign: 'center' }}>
       <div style={{ fontWeight: 'bold' }}>{dayOfMonth}</div>
       <div style={{ fontSize: '0.9em' }}>{data.hebrew}</div>
       <div 
